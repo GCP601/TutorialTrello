@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo do Trello - Tutorial em Formato de Site</title>
+    <style>
+        /* Estilos Globais e Reset */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f5f7; /* Fundo claro */
+            color: #172b4d;
+        }
+
+        /* Cabeçalho Fixo (Navbar) */
+        header {
+            background-color: #0079bf; /* Cor do Trello */
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navegação por Abas (Tabs) */
+        .tab-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #dfe1e6;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+        }
+
+        .tab-link {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #5e6c84;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s, border-bottom 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px; /* Compensar a borda do container */
+        }
+
+        .tab-link:hover {
+            color: #172b4d;
+        }
+
+        /* Para simular a aba ativa, usei a classe 'active-tab' (pode ser controlada por JS real) */
+        .active-tab {
+            color: #0079bf;
+            border-bottom: 2px solid #0079bf;
+        }
+
+        /* Estilo dos Cards de Conteúdo (Etapas) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .content-card {
+            background-color: white;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(9, 30, 66, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(9, 30, 66, 0.15);
+        }
+
+        .card-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0079bf;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #5e6c84;
+        }
+
+        /* Estilo da Seção de Aplicações */
+        .application-section {
+            margin-top: 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 4px rgba(9, 30, 66, 0.1);
+        }
+
+        .application-section h2 {
+            color: #172b4d;
+            border-bottom: 2px solid #dfe1e6;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .application-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .application-table th, .application-table td {
+            border: 1px solid #dfe1e6;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .application-table th {
+            background-color: #f4f5f7;
+            color: #172b4d;
+            font-weight: 600;
+        }
+
+        /* Responsividade básica */
+        @media (max-width: 768px) {
+            .tab-navigation {
+                flex-direction: column;
+                border-bottom: none;
+            }
+            .tab-link {
+                border-bottom: 1px solid #dfe1e6;
+                margin-bottom: 0;
+            }
+            header {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📚 Guia Completo do Trello (Tutorial Interativo)</h1>
+    </header>
+
+    <div class="container">
+        <nav class="tab-navigation">
+            <a href="#passos" class="tab-link active-tab">🚀 Primeiros Passos</a>
+            <a href="#conceitos" class="tab-link">🎓 Conceitos Iniciais</a>
+            <a href="#essenciais" class="tab-link">⚡ Funcionalidades Essenciais</a>
+            <a href="#powerups" class="tab-link">🛠️ Power-Ups e Automações</a>
+            <a href="#dicas" class="tab-link">💡 Melhores Práticas & Dicas</a>
+        </nav>
+
+        <section id="passos" class="tab-content">
+            <h2>🚀 Primeiros Passos (Passo a Passo)</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">1.</span> Criar sua Conta</div>
+                    <div class="card-description">Acesse **trello.com** e clique em "Cadastre-se". Você pode usar email, Google ou Microsoft.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">2.</span> Primeiro Board</div>
+                    <div class="card-description">Clique em "Criar novo board". Escolha um nome (Ex: "Meu Projeto") e um fundo.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">3.</span> Criar Listas</div>
+                    <div class="card-description">Crie suas primeiras listas. Sugestão inicial: "A Fazer", "Fazendo", "Concluído".</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">4.</span> Adicionar Cards</div>
+                    <div class="card-description">Clique em "+ Adicionar um card" em cada lista e insira tarefas (Ex: "Estudar Trello").</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">5.</span> Personalizar Cards</div>
+                    <div class="card-description">Abra o card para adicionar descrição, prazo (Due Date), labels e checklists.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">6.</span> Mover Cards</div>
+                    <div class="card-description">Arraste e solte cards entre listas para indicar o progresso da tarefa.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conceitos" class="tab-content" style="margin-top: 30px;">
+            <h2>🎓 Conceitos & Práticas Iniciais</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🗺️</span> Board (Quadro)</div>
+                    <div class="card-description">Representa seu projeto ou área de trabalho completo.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">↕️</span> Lista (Coluna)</div>
+                    <div class="card-description">Etapas do processo. Os cards se movem através delas.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">📄</span> Card (Cartão)</div>
+                    <div class="card-description">A tarefa individual. É a menor unidade de trabalho.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">👤</span> Configurar Perfil</div>
+                    <div class="card-description">Adicione foto e configure notificações para facilitar a comunicação.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🎨</span> Personalizar Board</div>
+                    <div class="card-description">Escolha cores, planos de fundo e defina a visibilidade (público/privado).</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">📱</span> Instalar App Mobile</div>
+                    <div class="card-description">Baixe o app para Android/iOS para gerenciar tarefas em qualquer lugar.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="essenciais" class="tab-content" style="margin-top: 30px;">
+            <h2>⚡ Funcionalidades Essenciais</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🗓️</span> Due Dates (Prazos)</div>
+                    <div class="card-description">Defina datas limite para cards e receba lembretes automáticos.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">✔️</span> Checklists</div>
+                    <div class="card-description">Subdivida tarefas complexas em subtarefas para rastrear o progresso interno.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🏷️</span> Labels (Etiquetas)</div>
+                    <div class="card-description">Use cores para categorizar cards por prioridade ou tipo.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">💬</span> Comentários & Menções</div>
+                    <div class="card-description">Use a função "@" para notificar e iniciar discussões com membros do time.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🧑‍💻</span> Atribuição de Membros</div>
+                    <div class="card-description">Defina um responsável para cada card para garantir clareza nas tarefas.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🔄</span> Templates</div>
+                    <div class="card-description">Crie modelos reutilizáveis (cards ou boards) para processos recorrentes.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="powerups" class="tab-content" style="margin-top: 30px;">
+            <h2>🛠️ Power-Ups e Automações</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🤖</span> Butler (Automação)</div>
+                    <div class="card-description">Automatize movimentos de cards, datas e checklists baseados em regras.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">📅</span> Calendar View</div>
+                    <div class="card-description">Power-Up essencial para visualizar todos os prazos em um calendário.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">⏱️</span> Time Tracking</div>
+                    <div class="card-description">Power-Up para rastrear o tempo gasto em cada tarefa com precisão.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">⚙️</span> Custom Fields (Campos)</div>
+                    <div class="card-description">Adicione campos personalizados (valor, probabilidade, etc.) aos seus cards.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🚨</span> Exemplo de Alerta</div>
+                    <div class="card-description">Automação: "Quando a data limite estiver próxima, mover para lista 'Urgente'".</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🔁</span> Exemplo de Recorrência</div>
+                    <div class="card-description">Automação: "Todo domingo, criar automaticamente o card 'Relatório Semanal'".</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dicas" class="tab-content" style="margin-top: 30px;">
+            <h2>💡 Melhores Práticas & Dicas</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🚫</span> Limite WIP</div>
+                    <div class="card-description">Mantenha no máximo **3 cards** em "Fazendo" para focar e evitar *multitasking*.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">✅</span> Regra dos 2 Minutos</div>
+                    <div class="card-description">Se uma tarefa leva menos de 2 minutos, faça-a imediatamente.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">📝</span> Review Semanal</div>
+                    <div class="card-description">Dedique um tempo semanal para revisar, arquivar cards antigos e organizar.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">🛑</span> Evitar: Muitas Listas</div>
+                    <div class="card-description">Tente limitar seu board a no máximo **7 listas** para evitar confusão.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">⌨️</span> Atalho de Teclado: B</div>
+                    <div class="card-description">Abre rapidamente a lista de todos os seus Boards.</div>
+                </div>
+                <div class="content-card">
+                    <div class="card-title"><span class="card-icon">⌨️</span> Atalho de Teclado: N</div>
+                    <div class="card-description">Cria um novo card rapidamente na lista atual.</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="application-section">
+            <h2>🎯 Aplicações Práticas (Estruturas de Board)</h2>
+            <table class="application-table">
+                <thead>
+                    <tr>
+                        <th>Aplicação</th>
+                        <th>Estrutura Sugerida (Listas)</th>
+                        <th>Dicas Práticas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>**Desenvolvimento de Software**</td>
+                        <td>Backlog → Em Desenvolvimento → Testes → Deploy → Concluído</td>
+                        <td>Use labels como *Bug* ou *Feature*.</td>
+                    </tr>
+                    <tr>
+                        <td>**Marketing Digital**</td>
+                        <td>Ideias → Planejamento → Produção → Revisão → Publicado</td>
+                        <td>Use o *Calendar Power-Up* para gerenciar o calendário de conteúdo.</td>
+                    </tr>
+                    <tr>
+                        <td>**Organização Pessoal (GTD)**</td>
+                        <td>Inbox → Next Actions → Waiting → Someday → Done</td>
+                        <td>Crie cards recorrentes para hábitos ou tarefas domésticas.</td>
+                    </tr>
+                    <tr>
+                        <td>**Processo de Vendas (CRM)**</td>
+                        <td>Leads → Qualificado → Proposta → Negociação → Fechado</td>
+                        <td>Use *Custom Fields* para Valor e Probabilidade.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contents = document.querySelectorAll('.tab-content');
+
+            // Função para alternar as abas
+            function activateTab(tabId) {
+                // Remove a classe 'active-tab' de todos os links e oculta todos os conteúdos
+                tabs.forEach(tab => tab.classList.remove('active-tab'));
+                contents.forEach(content => content.style.display = 'none');
+
+                // Ativa o link da aba clicada
+                const activeLink = document.querySelector(`.tab-link[href="${tabId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active-tab');
+                }
+
+                // Mostra o conteúdo da aba clicada
+                const activeContent = document.querySelector(tabId);
+                if (activeContent) {
+                    activeContent.style.display = 'block';
+                }
+            }
+
+            // Adiciona evento de clique para cada link
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    activateTab(this.getAttribute('href'));
+                });
+            });
+
+            // Inicializa a primeira aba visível ao carregar
+            if (tabs.length > 0) {
+                activateTab(tabs[0].getAttribute('href'));
+            }
+        });
+    </script>
+</body>
+</html>
